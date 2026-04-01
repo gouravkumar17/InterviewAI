@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getProfile, updateProfile, getNotifications, markNotificationRead, analyzeResume, upload } = require('../controllers/userController');
+const { protect } = require('../middleware/auth');
+router.get('/profile', protect, getProfile);
+router.put('/profile', protect, upload.single('resume'), updateProfile);
+router.get('/notifications', protect, getNotifications);
+router.put('/notifications/:id/read', protect, markNotificationRead);
+router.post('/analyze-resume', protect, analyzeResume);
+module.exports = router;

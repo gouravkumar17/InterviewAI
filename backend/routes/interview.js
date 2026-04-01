@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { startInterview, submitAnswer, completeInterview, getHistory, getInterviewById } = require('../controllers/interviewController');
+const { protect } = require('../middleware/auth');
+router.post('/start', protect, startInterview);
+router.post('/submit-answer', protect, submitAnswer);
+router.post('/complete', protect, completeInterview);
+router.get('/history', protect, getHistory);
+router.get('/:id', protect, getInterviewById);
+module.exports = router;
